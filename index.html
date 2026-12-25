@@ -1,0 +1,87 @@
+<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SkillUp — онлайн курстар</title>
+<meta name="claude:search" content="SkillUp: қазақша онлайн курстар сайты. Курс таңдауға, тапсырыс беруге және админ панелден курстарды басқаруға болады. Деректер браузерде сақталады, онлайн төлем қосылмаған.">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#10233f;--btn:#1746a2;--line:#b8c5d9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1a2e;--card:#182841;--ink:#e8eefa;--btn:#3b6fd4;--line:#3d5275}}
+:root[data-theme=dark]{--bg:#0e1a2e;--card:#182841;--ink:#e8eefa;--btn:#3b6fd4;--line:#3d5275}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+article{background:var(--card);border-left:6px solid #0f7c8c;padding:14px 18px;margin:12px 0}
+textarea,input{display:block;width:100%;font:inherit;padding:10px;margin:8px 0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+button{font:inherit;background:var(--btn);color:#fff;border:0;border-radius:4px;padding:9px 16px;margin:4px 4px 4px 0;cursor:pointer}
+header{position:sticky;top:env(safe-area-inset-top,0);z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+header strong{font-size:1.5rem;margin-right:auto;color:#0f9aad}
+main{max-width:1040px}
+.hero{background:linear-gradient(120deg,#122f6e,#0f7c8c);color:#fff;border-radius:18px;padding:40px 24px;animation:up .7s ease both}
+.hero h1{margin:0;font-size:clamp(1.8rem,5vw,3rem);line-height:1.15}
+#list,.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;align-items:start}
+.grid>div{background:var(--card);border-radius:14px;padding:4px 18px 14px}
+article{border-radius:14px;border-left:0;border-top:6px solid #0f7c8c;margin:0;transition:transform .2s,box-shadow .2s}
+#list article:hover{transform:translateY(-5px);box-shadow:0 10px 24px #0004}
+.in article{animation:up .5s ease both}
+button{transition:transform .15s,filter .15s}button:hover{filter:brightness(1.2);transform:translateY(-1px)}
+h2{scroll-margin-top:110px}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><header><strong>SkillUp</strong><nav><button onclick="go('top')">Басты бет</button><button onclick="go('cats')">Курстар</button><button onclick="go('how')">Қалай оқимыз</button><button onclick="go('faq')">Сұрақтар</button><button onclick="go('contact')">Байланыс</button><button onclick="show('me')">Кабинет</button><button onclick="show('admin')">Админ</button></nav></header><main>
+
+
+<section id="shop"><div class="hero" id="top"><h1>SkillUp: жаңа дағдыға бір қадам</h1><p>IT, дизайн, тіл және бизнес курстары бір жерде.</p><button onclick="go('cats')">Курс таңдау</button></div><h2>Курстар</h2><div id="cats"></div><input id="q" type="search" placeholder="Курс іздеу" oninput="render()"><div id="list" class="in"></div>
+<div class="grid"><div><h2 id="how">Қалай оқимыз</h2><ol><li>Курсты таңдап, профильді толтырасыз.</li><li>Төлем жасайсыз, админ оны растайды.</li><li>Сабақтарды өтіп, белгілеп отырасыз.</li><li>Барлығын аяқтаған соң кабинетте сертификат жазуы шығады.</li></ol>
+</div><div><h2>Мүмкіндіктер</h2><article><b>Өз уақытыңызда</b><br>Сабақтарды кез келген кезде қайта ашуға болады.</article><article><b>Прогресс көрінеді</b><br>Қай сабақта тоқтағаныңыз кабинетте сақталады.</article>
+</div><div><h2 id="faq">Жиі қойылатын сұрақтар</h2><details><summary>Алдын ала білім керек пе?</summary><p>Бастапқы курстарға қажет емес.</p></details><details><summary>Курс қашан ашылады?</summary><p>Төлем расталғаннан кейін.</p></details><details><summary>Телефоннан оқуға бола ма?</summary><p>Иә, сайт телефон экранына бейімделген.</p></details>
+</div><div id="contact"><h2>Байланыс</h2><p>Email: <a style="color:inherit" href="mailto:skillup@gmail.com">skillup@gmail.com</a></p></div></div></section>
+<section id="me" hidden><h1>Жеке кабинет</h1><input id="name" placeholder="Аты-жөніңіз"><input id="phone" type="tel" placeholder="Телефон"><button onclick="saveMe()">Профильді сақтау</button><p id="note"></p><div id="mine"></div></section>
+<section id="admin" hidden><h1>Админ панел</h1>
+<div id="gate"><input id="pw" type="password" placeholder="Құпиясөз"><button onclick="enter()">Кіру</button><p id="err"></p></div>
+<div id="panel" hidden><p id="stats"></p><h2>Курс қосу немесе өзгерту</h2><input id="title" placeholder="Курс атауы"><input id="price" type="number" min="0" placeholder="Бағасы, ₸"><textarea id="desc" placeholder="Сипаттамасы"></textarea><textarea id="lessons" rows="4" placeholder="Әр жолға бір сабақ: Атауы | видео сілтемесі (міндетті емес)"></textarea><button onclick="add()">Сақтау</button><button onclick="edit()">Тазалау</button><p id="msg"></p><div id="manage"></div></div>
+</section></main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const C=(id,title,price,desc,lessons)=>({id,title,price,desc,lessons,status:'',done:[]});
+let db=[C(1,'Веб-әзірлеу негіздері',25000,'Алғашқы сайтыңызды нөлден жасайсыз.',['HTML құрылымы','CSS безендіру','JavaScript негіздері']),
+C(2,'Графикалық дизайн',18000,'Түс, қаріп және композиция.',['Түс теориясы','Қаріп таңдау','Постер жасау']),
+C(3,'SMM маркетинг',15000,'Әлеуметтік желіде өнім жылжыту.',['Аудиторияны анықтау','Контент жоспар','Жарнама баптау'])];
+try{db=JSON.parse(localStorage.getItem('kurs2'))||db}catch(e){}
+const extra=[C(4,'Python бағдарламалау',30000,'Python тілін нөлден үйрену.',['Айнымалылар', 'Циклдер', 'Функциялар']),C(5,'Мобильді қосымша жасау',35000,'Телефонға арналған алғашқы қосымша.',['Интерфейс', 'Экрандар арасында өту', 'Деректерді сақтау']),C(6,'Деректерді талдау',32000,'Кестемен және графикпен жұмыс.',['Деректерді тазалау', 'Формулалар', 'Диаграммалар']),C(7,'Excel толық курс',12000,'Кеңседегі жұмысқа арналған дағдылар.',['Формулалар', 'Сүзгілер', 'Жиынтық кесте']),C(8,'UI/UX дизайн',28000,'Ыңғайлы интерфейс жобалау.',['Пайдаланушыны зерттеу', 'Макет', 'Прототип']),C(9,'Видео монтаж',20000,'Қызықты бейнеролик құрастыру.',['Кесу және біріктіру', 'Дыбыс', 'Субтитр']),C(10,'Мобилография',14000,'Телефонмен сапалы түсіру.',['Жарық', 'Кадр құру', 'Өңдеу']),C(11,'Ағылшын тілі A1–A2',22000,'Күнделікті сөйлесуге арналған негіздер.',['Танысу', 'Сатып алу', 'Саяхат']),C(12,'IELTS дайындық',40000,'Емтиханның төрт бөліміне жаттығу.',['Listening', 'Reading', 'Writing', 'Speaking']),C(13,'Бухгалтерия негіздері',26000,'Есеп жүргізудің бастапқы ұғымдары.',['Шоттар', 'Баланс', 'Есептілік']),C(14,'Кәсіп бастау',18000,'Идеядан алғашқы сатылымға дейін.',['Идеяны тексеру', 'Шығынды есептеу', 'Алғашқы клиент']),C(15,'Шешендік өнер',16000,'Көпшілік алдында еркін сөйлеу.',['Дауыс', 'Сөз құрылымы', 'Толқуды басқару'])];
+try{if(!localStorage.getItem('kursSeed2')){db.push(...extra.filter(e=>!db.some(c=>c.id===e.id)));localStorage.setItem('kurs2',JSON.stringify(db));localStorage.setItem('kursSeed2','1')}}catch(e){db.push(...extra.filter(e=>!db.some(c=>c.id===e.id)))}
+let editing=0,cat='Барлығы';
+const info={1:['IT','Беттің құрылымынан бастап интерактивті батырмаларға дейін өтіп, өз сайтыңызды құрастырасыз.'],2:['Дизайн','Постер мен әлеуметтік желі макеттерін жасай отырып, көрнекі ойлауды жаттықтырасыз.'],3:['Бизнес','Өнімге арналған аудиторияны табуды, жазба жоспарлауды және жарнаманы бағалауды үйренесіз.'],4:['IT','Шағын бағдарламалар жазу арқылы код оқуды және қате табуды меңгересіз.'],5:['IT','Идеядан бастап бірнеше экраны бар қарапайым қосымшаға дейін жасайсыз.'],6:['IT','Шикі кестені тазалап, одан түсінікті қорытынды мен диаграмма шығаруды үйренесіз.'],7:['Бизнес','Есептерді жылдам жүргізуге арналған формулалар мен жиынтық кестелерді жаттығасыз.'],8:['Дизайн','Пайдаланушының қажетін анықтап, оны тексеруге болатын прототипке айналдырасыз.'],9:['Дизайн','Шикі түсірілімнен дыбысы мен субтитрі бар дайын бейнеролик құрастырасыз.'],10:['Дизайн','Арнайы техникасыз, телефонмен өнім мен адамды түсіруді жаттығасыз.'],11:['Тіл','Күнделікті жағдайларға арналған сөздер мен сөйлемдерді қолданып үйренесіз.'],12:['Тіл','Емтихан форматымен танысып, әр бөлімге жеке жаттығасыз.'],13:['Бизнес','Кіріс пен шығысты тіркеу және балансты оқу негіздерін түсінесіз.'],14:['Бизнес','Идеяңызды тексеріп, шығынын есептеп, алғашқы клиентті іздеу жоспарын құрасыз.'],15:['Бизнес','Сөзіңізді жоспарлап, дауысты басқарып, аудитория алдында жаттығасыз.']};
+function pick(x){cat=x;const l=$('list');l.classList.remove('in');render();void l.offsetWidth;l.classList.add('in')}
+function go(id){show('shop');$(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+function save(){try{localStorage.setItem('kurs2',JSON.stringify(db))}catch(e){}render()}
+function tick(id,i){const d=db.find(c=>c.id===id).done,k=d.indexOf(i);k<0?d.push(i):d.splice(k,1);save()}
+function edit(id){const c=db.find(c=>c.id===id)||{};editing=c.id||0;$('title').value=c.title||'';$('price').value=c.price??'';$('desc').value=c.desc||'';$('lessons').value=(c.lessons||[]).join('\n');$('msg').textContent='';if(id)$('title').focus()}
+let me={name:'',phone:''};
+try{me=JSON.parse(localStorage.getItem('kursMe'))||me}catch(e){}
+function saveMe(){me={name:$('name').value.trim(),phone:$('phone').value.trim()};
+if(!me.name||!me.phone){$('note').textContent='Аты-жөні мен телефонды толтырыңыз.';return}
+try{localStorage.setItem('kursMe',JSON.stringify(me))}catch(e){}$('note').textContent='Сақталды.';render()}
+function buy(id){if(!me.name||!me.phone){show('me');$('note').textContent='Сатып алу үшін алдымен профильді толтырыңыз.';return}
+const c=db.find(c=>c.id===id);c.buyer=me.name+', '+me.phone;set(id,'pending')}
+function lesson(l){const[n,u]=l.split('|').map(x=>x.trim());return esc(n)+(/^https?:\/\//.test(u)?` <a style="color:inherit" href="${esc(u)}" target="_blank" rel="noopener">Видео</a>`:'')}
+function show(x){$('me').hidden=x!=='me';$('shop').hidden=x!=='shop';$('admin').hidden=x!=='admin'}
+function enter(){if($('pw').value.trim()==='admin'){$('gate').hidden=true;$('panel').hidden=false}else $('err').textContent='Құпиясөз қате.'}
+function set(id,s){db.find(c=>c.id===id).status=s;save()}
+function del(id){db=db.filter(c=>c.id!==id);save()}
+function add(){const t=$('title').value.trim(),p=Number($('price').value);
+if(!t||!$('price').value||p<0){$('msg').textContent='Атауы мен бағасын толтырыңыз.';return}
+const data={title:t,price:p,desc:$('desc').value.trim(),lessons:$('lessons').value.split('\n').map(x=>x.trim()).filter(Boolean)};
+const old=db.find(c=>c.id===editing);
+if(old){Object.assign(old,data);old.done=[]}else db.push({id:Date.now(),status:'',done:[],...data});
+edit();$('msg').textContent='Сақталды.';save()}
+function render(){
+const money=n=>n.toLocaleString('kk-KZ')+' ₸';
+const q=$('q').value.toLowerCase();
+$('cats').innerHTML=['Барлығы','IT','Дизайн','Тіл','Бизнес'].map(x=>`<button aria-pressed="${x===cat}" style="${x===cat?'outline:3px solid #f2b705':''}" onclick="pick('${x}')">${x}</button>`).join('');
+$('list').innerHTML=db.filter(c=>c.title.toLowerCase().includes(q)&&(cat==='Барлығы'||info[c.id]?.[0]===cat)).map(c=>`<article><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>${info[c.id]?`<details><summary>Толығырақ</summary><p>${info[c.id][1]}</p><p>Бағдарламасы: ${c.lessons.map(l=>esc(l.split('|')[0])).join(', ')}</p></details>`:''}<p>${c.lessons.length} сабақ</p><p>${money(c.price)}</p>${c.status==='paid'?`<p>Өтілді: ${c.done.length} / ${c.lessons.length}</p>`+c.lessons.map((l,i)=>`<label style="display:block"><input type="checkbox" style="display:inline;width:auto" ${c.done.includes(i)?'checked':''} onchange="tick(${c.id},${i})"> ${lesson(l)}</label>`).join(''):c.status?'<p>Төлем реквизиттерін әкімші хабарлайды. Төлем расталған соң курс ашылады.</p>':`<button onclick="buy(${c.id})">Сатып алу</button>`}</article>`).join('')||'<p>Курс табылмады.</p>';
+$('mine').innerHTML=db.filter(c=>c.status).map(c=>`<article><b>${esc(c.title)}</b><p>${c.status!=='paid'?'Төлем күтілуде':c.lessons.length&&c.done.length===c.lessons.length?'Сертификат: '+esc(me.name)+' курсты толық аяқтады.':'Өтілді: '+c.done.length+' / '+c.lessons.length}</p></article>`).join('')||'<p>Әзірге сатып алынған курс жоқ.</p>';
+$('stats').textContent='Табыс: '+money(db.filter(c=>c.status==='paid').reduce((s,c)=>s+c.price,0));
+$('manage').innerHTML=db.map(c=>`<article><b>${esc(c.title)}</b><br>${c.buyer?'Сатып алушы: '+esc(c.buyer)+'<br>':''}${c.status==='pending'?`<button onclick="set(${c.id},'paid')">Төлемді растау</button>`:''}<button onclick="edit(${c.id})">Өзгерту</button><button onclick="del(${c.id})">Өшіру</button></article>`).join('')}
+$('name').value=me.name;$('phone').value=me.phone;
+render();
+setTimeout(()=>$('list').classList.remove('in'),600);
+</script></body></html>
